@@ -125,8 +125,9 @@ survivor one outcome:
 In measured-app, write the surviving findings to `predictions/<repo>-<branch with slashes as dashes>.md`,
 overwriting any earlier run for the branch. Start the file with the date, the branch, and
 the PR number if there is one, then the findings in rank order with their confidence, kind,
-weight, and outcome. The refresh scores this file once he has reviewed the PR. Do not commit it
-now; the next refresh commits it.
+weight, and outcome. The refresh scores this file once he has reviewed the PR. Commit and
+push it in agent-docs right away, staging only that file, so it isn't lost and other
+machines can score it.
 
 Report the findings numbered for easy reference (1., 2., 3., sub-items 2a., 2b.), grouped
 as Fix, Answer, Follow-up, then Ask, press before nit within each group. Each has its
