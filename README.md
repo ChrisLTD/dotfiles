@@ -14,6 +14,8 @@ These steps assume a brand new machine with no chezmoi installed.
 xcode-select --install
 ```
 
+Then sign into the App Store app. The Brewfile installs App Store apps through `mas`, which can't sign in from the command line, and `brew bundle` fails the apply if those installs fail.
+
 **Fedora Silverblue:** `git` ships with the base image, no action needed.
 
 ### 2. Install chezmoi and apply in one step
