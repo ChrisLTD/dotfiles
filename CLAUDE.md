@@ -7,7 +7,7 @@ This repo is managed with [chezmoi](https://www.chezmoi.io/). It handles both do
 | Source file | Deploys to | Purpose |
 |---|---|---|
 | `dot_zshrc` | `~/.zshrc` | Shell config |
-| `dot_zprofile.tmpl` | `~/.zprofile` | gcloud SDK path (templated) |
+| `dot_zprofile` | `~/.zprofile` | gcloud SDK path |
 | `dot_gitconfig.tmpl` | `~/.gitconfig` | Git config (email templated) |
 | `dot_tmux.conf` | `~/.tmux.conf` | Tmux config |
 | `dot_config/yazi/` | `~/.config/yazi/` | Yazi file manager config |
