@@ -36,6 +36,14 @@ ssh-keygen -t ed25519 -C "your_email@example.com"
 git -C "$(chezmoi source-path)" remote set-url origin git@github.com:ChrisLTD/dotfiles.git
 ```
 
+### 4. (Optional) Claude Code status line
+
+In a Claude Code session, run:
+
+```
+/statusline show the current directory name and git branch
+```
+
 ### Subsequent runs
 
 ```sh
@@ -56,7 +64,6 @@ chezmoi update                 # pull latest from git and apply
 | `~/.config/ghostty/config` | Ghostty config |
 | `~/.config/yazi/yazi.toml` | Yazi file manager config |
 | `~/.config/nvim/` | Neovim — cloned from [ChrisLTD/nvim](https://github.com/ChrisLTD/nvim) via external |
-| `~/.claude/settings.json` | Claude Code settings |
 | `~/.claude/agents/` | Claude Code custom agents |
 | `~/.claude/commands/` | Claude Code slash commands |
 | `~/.claude-business/agents/` | Symlink → `~/.claude/agents/` |
