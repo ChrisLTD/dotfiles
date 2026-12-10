@@ -36,13 +36,15 @@ ssh-keygen -t ed25519 -C "your_email@example.com"
 git -C "$(chezmoi source-path)" remote set-url origin git@github.com:ChrisLTD/dotfiles.git
 ```
 
-### 4. (Optional) Claude Code status line
+### 4. (Optional) Claude Code and Codex status lines
 
 In a Claude Code session, run:
 
 ```
 /statusline show the current directory name and git branch
 ```
+
+In a Codex session, run `/statusline` and pick `current-dir` and `git-branch`.
 
 ### Subsequent runs
 
