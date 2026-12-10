@@ -1,0 +1,11 @@
+font-size = 14
+font-feature = -calt
+font-feature = -clig
+font-feature = -dlig
+font-feature = -liga
+
+theme = dark:Ghostty Default Style Dark,light:Tomorrow
+unfocused-split-opacity = 0.9
+
+keybind = ctrl+shift+bracket_left=move_tab:-1
+keybind = ctrl+shift+bracket_right=move_tab:1
