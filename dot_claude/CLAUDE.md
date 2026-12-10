@@ -38,6 +38,7 @@
 - **Never** add comments to note that "changes were made" or explain the obvious.
 - Comments should only be used to explain "why" complex architectural decisions were made, not "what" the code is doing.
 - Code should be self-documenting through clear, expressive variable and function names.
+- When a `useEffect` needs explaining, pass it a named function (`useEffect(function discardInputWhenDefaultCustodianChanges() { ... }, [deps])`) instead of putting a comment above it.
 
 ## Browser automation
 
