@@ -68,26 +68,11 @@ chezmoi update                 # pull latest from git and apply
 | `~/.config/nvim/` | Neovim — cloned from [ChrisLTD/nvim](https://github.com/ChrisLTD/nvim) via external |
 | `~/.claude/agents/` | Claude Code custom agents |
 | `~/.claude/commands/` | Claude Code slash commands |
-| `~/.codex/skills/pr-autopilot/` | Codex runs the shared [PR autopilot](#pr-autopilot) workflow with Claude as the default reviewer. |
+| `~/.codex/skills/pr-autopilot/` | Codex [`$pr-autopilot`](dot_codex/skills/pr-autopilot/SKILL.md) skill with Claude as the default reviewer |
 | `~/.claude-business/agents/` | Symlink → `~/.claude/agents/` |
 | `~/.claude-business/commands/` | Symlink → `~/.claude/commands/` |
 | `~/.claude-business/settings.json` | Claude Code settings for the business profile |
 | `~/.Brewfile` | Homebrew bundle — formulas and casks for macOS |
-
-### PR autopilot
-
-Select `pr-autopilot` from the Codex desktop `/` menu or type `$pr-autopilot` in
-Codex CLI. Codex leads the review, fixes confirmed issues and opens draft PRs.
-Each branch's diff goes to the selected reviewer through its signed-in CLI.
-
-| Codex invocation | Independent review |
-|---|---|
-| `$pr-autopilot` or `$pr-autopilot claude` | Claude Code |
-| `$pr-autopilot copilot` | GitHub Copilot |
-| `$pr-autopilot both` | Claude Code and GitHub Copilot |
-| `$pr-autopilot codex` | A separate Codex session |
-
-In Claude Code, `/pr-autopilot` still calls Codex by default.
 
 ## Package installation
 
