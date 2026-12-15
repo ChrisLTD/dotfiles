@@ -68,6 +68,7 @@ chezmoi update                 # pull latest from git and apply
 | `~/.config/nvim/` | Neovim — cloned from [ChrisLTD/nvim](https://github.com/ChrisLTD/nvim) via external |
 | `~/.claude/agents/` | Claude Code custom agents |
 | `~/.claude/commands/` | Claude Code slash commands |
+| `~/.codex/skills/pr-autopilot/` | Codex [`$pr-autopilot`](dot_codex/skills/pr-autopilot/SKILL.md) skill with Claude as the default reviewer |
 | `~/.claude-business/agents/` | Symlink → `~/.claude/agents/` |
 | `~/.claude-business/commands/` | Symlink → `~/.claude/commands/` |
 | `~/.claude-business/settings.json` | Claude Code settings for the business profile |
