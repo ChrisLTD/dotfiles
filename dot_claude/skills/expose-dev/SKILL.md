@@ -21,17 +21,20 @@ Scripts live in `~/.claude/skills/expose-dev/scripts/`. Invoke them with `bash` 
 
 ## Mode A — Live preview (default)
 
-1. **Resolve the port.** Use the port the user gave. Otherwise probe common dev ports and
-   use the first that answers:
+1. **Resolve the port.** Use the port the user gave. In the measured-app monorepo
+   (`git remote get-url origin` matches `measured-fi/measured-app`), skip the probe and
+   go to step 2: several checkouts run servers at once, so a port that answers may be
+   serving another checkout's code. Otherwise probe common dev ports and use the first
+   that answers:
    ```bash
-   for p in 3000 3030 3333 5173 8080; do curl -sf -o /dev/null "http://localhost:$p" && echo "up:$p"; done
+   for p in 3000 5173 8080; do curl -sf -o /dev/null "http://localhost:$p" && echo "up:$p"; done
    ```
    If nothing answers, go to step 2.
 
-2. **Ensure the server is running.** If this is the measured-app monorepo
-   (`git remote get-url origin` matches `measured-fi/measured-app`), start/check it by
-   invoking the **`dev-servers`** skill (do not reimplement its port map). In any other repo,
-   report which port isn't answering and ask how to start it — don't guess a start command.
+2. **Ensure the server is running.** In the measured-app monorepo, start/check it by
+   invoking the **`dev-servers`** skill and take the port from its output (do not
+   reimplement its port map). In any other repo, report which port isn't answering and
+   ask how to start it — don't guess a start command.
 
 3. **Expose over Tailscale** and get the URL:
    ```bash
