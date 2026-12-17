@@ -10,9 +10,10 @@ env) so screenshots reflect the working-tree code. Reuses the harness's Auth0 lo
 
 ## Prerequisites
 
-- The target app must be running locally: admin `:3333`, advisor `:3030`, consumer `:3000`.
-  Check with `curl -s -o /dev/null -w "%{http_code}" http://localhost:3333`.
-  If it's not up, start it (see the `dev-servers` / `run` skills) before capturing.
+- The target app must be running locally **from this checkout**. Use the `dev-servers`
+  skill to check and start it; ports vary per checkout, so don't assume `:3333` or probe
+  with `curl`. Before running Playwright, load the checkout's URLs in the same command:
+  `eval "$(bash ~/.claude/skills/dev-servers/scripts/dev-servers.sh env)"`.
 - `.env.local` must hold the app's login creds (`ADMIN_USERNAME` / `ADMIN_PASSWORD`
   / `ADMIN_TOTP_SECRET`, etc.). The `{app}-setup` project re-logs in automatically
   when the saved `.auth/{app}.local.json` session is stale (>4 min old).
@@ -81,7 +82,7 @@ invocation is `pnpm --filter @measured/e2e-tests exec playwright cli`.
 ```bash
 playwright-cli -s=shot open
 playwright-cli -s=shot state-load "$PWD/e2e/.auth/admin.local.json"
-playwright-cli -s=shot goto http://localhost:3333/applications
+playwright-cli -s=shot goto "$ADMIN_BASE_URL/applications"
 playwright-cli -s=shot screenshot --filename=.scratch/screenshots/01-list.png
 playwright-cli -s=shot close
 ```

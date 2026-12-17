@@ -15,8 +15,9 @@ use `pr-screenshots` instead — a still is faster to review and easier to comme
 
 ## Prerequisites
 
-- Everything `pr-screenshots` requires: the app running locally (admin `:3333`,
-  advisor `:3030`, consumer `:3000`) and `.env.local` holding the login creds.
+- Everything `pr-screenshots` requires: the app running locally from this checkout
+  with its base URLs loaded via the `dev-servers` skill, and `.env.local` holding the
+  login creds.
 - `HandBrakeCLI` on `PATH` (`brew install handbrake` — the `handbrake-app` cask is
   the GUI and ships no CLI binary).
 
@@ -117,7 +118,7 @@ invocation is `pnpm --filter @measured/e2e-tests exec playwright cli`.
 ```bash
 playwright-cli -s=rec open
 playwright-cli -s=rec state-load "$PWD/e2e/.auth/admin.local.json"
-playwright-cli -s=rec goto http://localhost:3333/applications
+playwright-cli -s=rec goto "$ADMIN_BASE_URL/applications"
 playwright-cli -s=rec video-start flow.webm
 playwright-cli -s=rec video-show-actions --duration=1500
 # ...drive the flow, one command per step...
