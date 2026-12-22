@@ -48,5 +48,5 @@ That sets `CONSUMER_BASE_URL`, `ADVISOR_BASE_URL`, and `ADMIN_BASE_URL`. Use the
 ## Limits
 
 - Auth0 login works on all three slots. Adding a fourth slot needs its origins registered in the Auth0 dev tenant as well as a new row in the script.
-- `apps/*/public/env.js` hardcodes slot 0 for `LOGOUT_URL` and the cross-app links, so on slots 1 and 2 logging out or following a link to another portal lands on slot 0's ports, which may be a different checkout. Navigate to the slot's own URL directly instead.
+- On branches without `packages/dev-env/package.json` (before #1442), `apps/*/public/env.js` hardcodes slot 0 for `LOGOUT_URL` and the cross-app links, so on slots 1 and 2 logging out or following a link to another portal lands on slot 0's ports, which may be a different checkout. Navigate to the slot's own URL directly instead. Newer branches generate `/env.js` with the slot's ports.
 - The Vite apps (landing `:3020`, signature `:3010`, theme-builder `:3040`) are not started and have no slots. Start one with `pnpm --filter <package> dev` when needed.

@@ -110,6 +110,10 @@ claim_slot() {
   return 1
 }
 
+# Branches with dev-env need `pnpm run dev`, which serves /env.js. Test for
+# package.json because switching branches can leave an ignored node_modules behind.
+uses_dev_env() { [[ -f "$root/packages/dev-env/package.json" ]]; }
+
 port_up() { curl -s -o /dev/null --max-time 5 "http://localhost:$1"; }
 
 port_is_ours() {
@@ -245,6 +249,13 @@ cmd_start() {
     die "package build failed"
   }
 
+  local app_env=(env) app_cmd
+  if uses_dev_env; then
+    # Shell values outrank the env files, so clear any that would bypass the slot.
+    app_env+=(-u PORT -u CONSUMER_URL -u ADVISOR_URL -u ADMIN_URL
+      "CONSUMER_PORT=${ports[0]}" "ADVISOR_PORT=${ports[1]}" "ADMIN_PORT=${ports[2]}")
+  fi
+
   # Job control gives each background job its own process group, which is what
   # lets stop take down turbo and next along with all their children.
   set -m
@@ -252,7 +263,8 @@ cmd_start() {
     >"$lock/watch.log" 2>&1 </dev/null &
   echo $! >>"$lock/pgids"
   for i in 0 1 2; do
-    nohup pnpm --filter "${APP_PACKAGES[$i]}" exec next dev -p "${ports[$i]}" \
+    if uses_dev_env; then app_cmd=(run dev); else app_cmd=(exec next dev -p "${ports[$i]}"); fi
+    nohup "${app_env[@]}" pnpm --filter "${APP_PACKAGES[$i]}" "${app_cmd[@]}" \
       >"$lock/${APP_NAMES[$i]}.log" 2>&1 </dev/null &
     echo $! >>"$lock/pgids"
   done
